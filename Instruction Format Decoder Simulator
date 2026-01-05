@@ -1,0 +1,115 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Check if input is binary
+bool isBinary(string inst) {
+    for (char c : inst) {
+        if (c != '0' && c != '1')
+            return false;
+    }
+    return true;
+}
+
+// Get opcode meaning (common for all formats)
+string opcodeMeaning(string opcode) {
+    if (opcode == "000" || opcode == "0001" || opcode == "000001") return "ADD";
+    if (opcode == "001" || opcode == "0010" || opcode == "000010") return "SUB";
+    if (opcode == "010" || opcode == "0011" || opcode == "000011") return "LOAD";
+    if (opcode == "011" || opcode == "0100" || opcode == "000100") return "STORE";
+    if (opcode == "100" || opcode == "0101" || opcode == "000101") return "AND";
+    if (opcode == "101" || opcode == "0110" || opcode == "000110") return "OR";
+    return "INVALID";
+}
+
+// 8-bit decoder
+void decode8() {
+    string inst;
+    cout << "\nEnter 8-bit Instruction: ";
+    cin >> inst;
+
+    if (inst.length() != 8 || !isBinary(inst)) {
+        cout << "Invalid 8-bit binary instruction!\n";
+        return;
+    }
+
+    string opcode = inst.substr(0, 3);
+    string reg = inst.substr(3, 2);
+    string addr = inst.substr(5, 3);
+
+    cout << "\n--- 8-bit Instruction Decoded ---\n";
+    cout << "Opcode   : " << opcode << " (" << opcodeMeaning(opcode) << ")\n";
+    cout << "Register : R" << reg << endl;
+    cout << "Address  : " << addr << endl;
+}
+
+// 16-bit decoder
+void decode16() {
+    string inst;
+    cout << "\nEnter 16-bit Instruction: ";
+    cin >> inst;
+
+    if (inst.length() != 16 || !isBinary(inst)) {
+        cout << "Invalid 16-bit binary instruction!\n";
+        return;
+    }
+
+    string opcode = inst.substr(0, 4);
+    string reg = inst.substr(4, 4);
+    string addr = inst.substr(8, 8);
+
+    cout << "\n--- 16-bit Instruction Decoded ---\n";
+    cout << "Opcode   : " << opcode << " (" << opcodeMeaning(opcode) << ")\n";
+    cout << "Register : R" << reg << endl;
+    cout << "Address  : " << addr << endl;
+}
+
+// 32-bit decoder
+void decode32() {
+    string inst;
+    cout << "\nEnter 32-bit Instruction: ";
+    cin >> inst;
+
+    if (inst.length() != 32 || !isBinary(inst)) {
+        cout << "Invalid 32-bit binary instruction!\n";
+        return;
+    }
+
+    string opcode = inst.substr(0, 6);
+    string reg = inst.substr(6, 5);
+    string imm = inst.substr(11, 5);
+    string addr = inst.substr(16, 16);
+
+    cout << "\n--- 32-bit Instruction Decoded ---\n";
+    cout << "Opcode    : " << opcode << " (" << opcodeMeaning(opcode) << ")\n";
+    cout << "Register  : R" << reg << endl;
+    cout << "Immediate : " << imm << endl;
+    cout << "Address   : " << addr << endl;
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n=================================\n";
+        cout << " Instruction Format Decoder GUI\n";
+        cout << "=================================\n";
+        cout << "1. Decode 8-bit Instruction\n";
+        cout << "2. Decode 16-bit Instruction\n";
+        cout << "3. Decode 32-bit Instruction\n";
+        cout << "0. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: decode8(); break;
+            case 2: decode16(); break;
+            case 3: decode32(); break;
+            case 0: cout << "Exiting program...\n"; break;
+            default: cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
